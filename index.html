@@ -195,8 +195,8 @@
             </div>
             <div>
               <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-800">Time</p>
-              <p class="font-serif-display text-xl font-bold text-emerald-950 mt-0.5">11:00 AM</p>
-              <p class="text-sm text-stone-600">Muhurtham &amp; Ceremony</p>
+              <p class="font-serif-display text-xl font-bold text-emerald-950 mt-0.5">10:00 AM</p>
+              <p class="text-sm text-stone-600">താലികെട്ട്</p>
             </div>
           </div>
 
@@ -293,8 +293,8 @@
             <span class="inline-block mx-auto px-3.5 py-1 rounded-full bg-amber-700 text-amber-50 text-[11px] font-semibold uppercase tracking-[0.16em] mb-4">Bride</span>
             <h3 class="font-serif-display text-3xl sm:text-4xl font-bold text-emerald-950">Sneha Varghese</h3>
             <div class="w-14 h-0.5 bg-amber-500/60 mx-auto my-4"></div>
-            <p class="text-sm font-medium text-stone-800">Daughter of Mr. Sibi &amp; Mrs. Stella Sibi</p>
-            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">Parathottiyal House,<br />Madakunnu</p>
+            <p class="text-sm font-medium text-stone-800">Daughter of Mr. Varghese &amp; Mrs. Stella Sibi</p>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">Parathottiyal House,<br />Madakunnu, Wayanad</p>
           </div>
         </div>
 
@@ -364,27 +364,51 @@
           </p>
         </div>
 
-        <div class="max-w-md mx-auto">
-          <div class="p-3 rounded-[1.6rem] bg-gradient-to-br from-amber-100 via-[#FAF6EE] to-amber-200/60 border border-amber-300/70 shadow-2xl shadow-amber-950/15">
-            <button type="button" id="btn-zoom-invite" class="group relative block w-full rounded-2xl overflow-hidden focus:outline-none">
-              <img
-                src="assets/invitation.jpg"
-                alt="Official Wedding Invitation of Sanoop Sabu and Sneha Varghese"
-                class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
-              />
-              <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-[#173327]/85 text-amber-100 text-xs font-medium flex items-center gap-1.5 backdrop-blur-sm">
-                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                <span>Full View</span>
-              </span>
-            </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <div class="flex flex-col items-center">
+            <div class="w-full p-2.5 rounded-[1.5rem] bg-gradient-to-br from-amber-100 via-[#FAF6EE] to-amber-200/60 border border-amber-300/70 shadow-xl shadow-amber-950/15">
+              <button type="button" class="invite-zoom-btn group relative block w-full rounded-2xl overflow-hidden focus:outline-none" data-invite-index="0">
+                <img
+                  src="assets/invitation-cover.jpg"
+                  alt="Wedding Invitation Cover — Sanoop Sabu and Sneha Varghese"
+                  class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
+                />
+                <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-[#173327]/85 text-amber-100 text-xs font-medium flex items-center gap-1.5 backdrop-blur-sm">
+                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  <span>Full View</span>
+                </span>
+              </button>
+            </div>
+            <p class="mt-2.5 text-xs font-medium text-stone-600">Page 1 &bull; Cover</p>
           </div>
 
-          <div class="mt-4 flex justify-center">
-            <a href="assets/invitation.jpg" download="Sanoop-Sneha-Wedding-Invitation.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-amber-900/20 text-emerald-950 text-xs font-semibold hover:bg-amber-50 transition shadow-sm">
-              <i data-lucide="download" class="w-3.5 h-3.5 text-amber-700"></i>
-              <span>Download Invitation Card</span>
-            </a>
+          <div class="flex flex-col items-center">
+            <div class="w-full p-2.5 rounded-[1.5rem] bg-gradient-to-br from-amber-100 via-[#FAF6EE] to-amber-200/60 border border-amber-300/70 shadow-xl shadow-amber-950/15">
+              <button type="button" class="invite-zoom-btn group relative block w-full rounded-2xl overflow-hidden focus:outline-none" data-invite-index="1">
+                <img
+                  src="assets/invitation.jpg"
+                  alt="Official Wedding Invitation Details — Sanoop Sabu and Sneha Varghese"
+                  class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
+                />
+                <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-[#173327]/85 text-amber-100 text-xs font-medium flex items-center gap-1.5 backdrop-blur-sm">
+                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                  <span>Full View</span>
+                </span>
+              </button>
+            </div>
+            <p class="mt-2.5 text-xs font-medium text-stone-600">Page 2 &bull; Invitation Details</p>
           </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a href="assets/invitation-cover.jpg" download="Sanoop-Sneha-Invitation-Page1.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-amber-900/20 text-emerald-950 text-xs font-semibold hover:bg-amber-50 transition shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>Download Page 1</span>
+          </a>
+          <a href="assets/invitation.jpg" download="Sanoop-Sneha-Invitation-Page2.jpg" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-amber-900/20 text-emerald-950 text-xs font-semibold hover:bg-amber-50 transition shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>Download Page 2</span>
+          </a>
         </div>
 
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-amber-900/12">
@@ -489,7 +513,7 @@
           <p class="text-xs text-stone-500 mt-0.5">Thuruthiply, Ernakulam &bull; Jan 14, 2027</p>
 
           <div class="mt-5 flex flex-col gap-2.5">
-            <a id="wa-direct-link" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-emerald-950 font-bold text-sm hover:brightness-95 transition shadow-sm">
+            <a id="wa-direct-link" href="https://wa.me/919496041553?text=Requesting%20for%20wedding%20location%20of%20our%20beloved%20couples%20(Sanoop%20and%20Sneha)" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] text-emerald-950 font-bold text-sm hover:brightness-95 transition shadow-sm">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
               <span>Request Location on WhatsApp</span>
             </a>
@@ -511,10 +535,10 @@
           </summary>
           <div class="px-4 pb-4 pt-1 border-t border-stone-200/70">
             <label for="wa-phone-input" class="block text-[11px] font-medium text-stone-600 mb-1.5 mt-2">
-              WhatsApp Number (with country code, e.g. 919876543210)
+              WhatsApp Number (with country code, e.g. 919496041553)
             </label>
             <div class="flex gap-2">
-              <input id="wa-phone-input" type="text" value="919876543210" placeholder="e.g. 919876543210" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white" />
+              <input id="wa-phone-input" type="text" value="919496041553" placeholder="e.g. 919496041553" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white" />
               <button type="button" id="btn-update-qr" class="px-4 py-2 rounded-xl bg-[#173327] text-amber-50 text-xs font-semibold hover:bg-[#23493A] transition">
                 Update QR
               </button>
@@ -533,11 +557,6 @@
         </div>
       </div>
     </section>
-
-    <footer class="mt-10 text-center text-xs text-stone-500">
-      <p class="font-serif-editorial italic text-base text-amber-900/75">Sanoop Sabu &amp; Sneha Varghese</p>
-      <p class="mt-1">January 14th, 2027 &bull; Thuruthiply, Ernakulam</p>
-    </footer>
   </main>
 
   <!-- Lightbox Modal for Invitation & Engagement Photos -->

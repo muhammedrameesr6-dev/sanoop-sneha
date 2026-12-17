@@ -1,7 +1,7 @@
 (function () {
   const TOTAL_STEPS = 7;
-  const DEFAULT_PHONE = '919876543210';
-  const WEDDING_TARGET = new Date('2027-01-14T11:00:00+05:30');
+  const DEFAULT_PHONE = '919496041553';
+  const WEDDING_TARGET = new Date('2027-01-14T10:00:00+05:30');
 
   const STEP_LABELS = {
     1: 'Step 1 of 7 • The Question',
@@ -19,6 +19,11 @@
     'Sanoop &amp; Sneha waiting aanu! Click <strong>Yes! Urappayittum varum</strong> to unlock the official card.'
   ];
 
+  const INVITE_ITEMS = [
+    { src: 'assets/invitation-cover.jpg', caption: 'Wedding Invitation Cover — Sanoop & Sneha (Page 1 of 2)' },
+    { src: 'assets/invitation.jpg', caption: 'Official Wedding Invitation — Sanoop Sabu & Sneha Varghese (Page 2 of 2)' }
+  ];
+
   const GALLERY_ITEMS = [
     { src: 'assets/photo1.jpg', caption: 'Garden Walk — Together in love' },
     { src: 'assets/photo2.jpg', caption: 'The Promise — Rings & blessings' },
@@ -28,7 +33,8 @@
   let currentStep = 1;
   let maxReachedStep = 1;
   let maybeClickCount = 0;
-  let activeGalleryIndex = null;
+  let activeLightboxList = null;
+  let activeLightboxIndex = 0;
   let countdownInterval = null;
 
   function pad(num) {
@@ -119,7 +125,7 @@
       const params = new URLSearchParams({
         action: 'TEMPLATE',
         text: "Sanoop & Sneha's Wedding",
-        dates: '20270114T053000Z/20270114T093000Z',
+        dates: '20270114T043000Z/20270114T083000Z',
         details: "Join us to celebrate the wedding of Sanoop Sabu & Sneha Varghese. Ceremony at St Mary's Church followed by reception at St Mary's Indoor Auditorium, Thuruthiply.",
         location: "St Mary's Church, Thuruthiply, Ernakulam, Kerala"
       });
@@ -136,8 +142,8 @@
           'BEGIN:VEVENT',
           'UID:sanoop-sneha-20270114@wedding',
           'DTSTAMP:20261213T000000Z',
-          'DTSTART:20270114T053000Z',
-          'DTEND:20270114T093000Z',
+          'DTSTART:20270114T043000Z',
+          'DTEND:20270114T083000Z',
           "SUMMARY:Sanoop & Sneha's Wedding",
           "DESCRIPTION:Wedding ceremony at St Mary's Church, Thuruthiply followed by reception at St Mary's Indoor Auditorium.",
           "LOCATION:St Mary's Church, Thuruthiply, Ernakulam, Kerala",
@@ -160,7 +166,9 @@
 
   function getSavedPhone() {
     try {
-      return localStorage.getItem('wedding_wa_phone') || DEFAULT_PHONE;
+      const saved = localStorage.getItem('wedding_wa_phone');
+      if (!saved || saved === '919876543210') return DEFAULT_PHONE;
+      return saved;
     } catch (e) {
       return DEFAULT_PHONE;
     }
@@ -178,7 +186,7 @@
     const input = document.getElementById('wa-phone-input');
     const cleanPhone = (input ? input.value : '').replace(/[^\d]/g, '') || DEFAULT_PHONE;
     const message = encodeURIComponent(
-      "Hi! Sanoop & Sneha Wedding Website vazhi location link ayakkamo? (Jan 14, 2027 - St Mary's Church, Thuruthiply)"
+      'Requesting for wedding location of our beloved couples (Sanoop and Sneha)'
     );
     const waUrl = 'https://wa.me/' + cleanPhone + '?text=' + message;
 
@@ -203,35 +211,39 @@
     }
   }
 
-  function openLightbox(src, caption, galleryIndex) {
+  function openLightbox(items, index) {
     const modal = document.getElementById('lightbox-modal');
     const img = document.getElementById('lightbox-img');
     const cap = document.getElementById('lightbox-caption');
     const prevBtn = document.getElementById('btn-lb-prev');
     const nextBtn = document.getElementById('btn-lb-next');
 
-    activeGalleryIndex = typeof galleryIndex === 'number' ? galleryIndex : null;
-    img.src = src;
-    cap.textContent = caption || '';
+    activeLightboxList = Array.isArray(items) && items.length > 0 ? items : null;
+    activeLightboxIndex = typeof index === 'number' ? index : 0;
 
-    const showArrows = activeGalleryIndex !== null;
+    if (!activeLightboxList) return;
+    const entry = activeLightboxList[activeLightboxIndex];
+    img.src = entry.src;
+    cap.textContent = entry.caption || '';
+
+    const showArrows = activeLightboxList.length > 1;
     prevBtn.classList.toggle('hidden', !showArrows);
     nextBtn.classList.toggle('hidden', !showArrows);
 
     modal.classList.remove('hidden');
   }
 
-  function stepGallery(delta) {
-    if (activeGalleryIndex === null) return;
-    activeGalleryIndex = (activeGalleryIndex + delta + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
-    const item = GALLERY_ITEMS[activeGalleryIndex];
+  function stepLightbox(delta) {
+    if (!activeLightboxList || activeLightboxList.length <= 1) return;
+    activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+    const item = activeLightboxList[activeLightboxIndex];
     document.getElementById('lightbox-img').src = item.src;
-    document.getElementById('lightbox-caption').textContent = item.caption;
+    document.getElementById('lightbox-caption').textContent = item.caption || '';
   }
 
   function closeLightbox() {
     document.getElementById('lightbox-modal').classList.add('hidden');
-    activeGalleryIndex = null;
+    activeLightboxList = null;
   }
 
   function fireConfetti() {
@@ -363,28 +375,28 @@
     });
 
     // Lightbox triggers
-    document.getElementById('btn-zoom-invite').addEventListener('click', function () {
-      openLightbox('assets/invitation.jpg', 'Official Wedding Invitation — Sanoop Sabu & Sneha Varghese', null);
+    document.querySelectorAll('.invite-zoom-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.getAttribute('data-invite-index')) || 0;
+        openLightbox(INVITE_ITEMS, idx);
+      });
     });
 
     document.querySelectorAll('.gallery-item').forEach(function (item) {
       item.addEventListener('click', function () {
-        const idx = Number(item.getAttribute('data-index'));
-        const entry = GALLERY_ITEMS[idx];
-        if (entry) {
-          openLightbox(entry.src, entry.caption, idx);
-        }
+        const idx = Number(item.getAttribute('data-index')) || 0;
+        openLightbox(GALLERY_ITEMS, idx);
       });
     });
 
     document.getElementById('btn-lb-prev').addEventListener('click', function (e) {
       e.stopPropagation();
-      stepGallery(-1);
+      stepLightbox(-1);
     });
 
     document.getElementById('btn-lb-next').addEventListener('click', function (e) {
       e.stopPropagation();
-      stepGallery(1);
+      stepLightbox(1);
     });
 
     document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
@@ -396,8 +408,8 @@
       const modal = document.getElementById('lightbox-modal');
       if (modal.classList.contains('hidden')) return;
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepGallery(-1);
-      if (e.key === 'ArrowRight') stepGallery(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
     // WhatsApp QR updater
@@ -405,7 +417,7 @@
       const raw = document.getElementById('wa-phone-input').value.replace(/[^\d]/g, '');
       const msgEl = document.getElementById('qr-status-msg');
       if (!raw || raw.length < 8) {
-        msgEl.textContent = 'Please enter a valid WhatsApp number with country code (e.g. 919876543210).';
+        msgEl.textContent = 'Please enter a valid WhatsApp number with country code (e.g. 919496041553).';
         msgEl.className = 'text-[11px] text-red-600 mt-2';
         return;
       }
